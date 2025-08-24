@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub Pakistan - Offline Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5a4;
+            --primary-dark: #0c8a89;
+            --secondary: #ff9e00;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-text: #ffffff;
+            --light-bg: #f5f5f5;
+            --light-card: #ffffff;
+            --light-text: #333333;
+            --shadow: 0 4px 12px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            padding-bottom: 80px;
+            direction: rtl;
+        }
+
+        body.light-theme {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 16px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 16px 0;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        body.light-theme .card {
+            background: var(--light-card);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            margin: 8px 0;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        body.light-theme .list-item {
+            background: var(--light-card);
+        }
+
+        .list-item:hover {
+            background: rgba(14, 165, 164, 0.1);
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 16px;
+            flex-shrink: 0;
+        }
+
+        .icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .content-info {
+            flex: 1;
+        }
+
+        .content-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .content-info p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-card);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        body.light-theme .nav {
+            background: var(--light-card);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-item.active {
+            background: rgba(14, 165, 164, 0.2);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--dark-text);
+        }
+
+        body.light-theme .nav-item svg {
+            fill: var(--light-text);
+        }
+
+        .nav-item span {
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: var(--dark-text);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        body.light-theme .search-bar {
+            border: 1px solid rgba(0,0,0,0.2);
+            background: rgba(0,0,0,0.05);
+            color: var(--light-text);
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 99;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.light-theme .modal-content {
+            background: var(--light-card);
+        }
+
+        .modal h2 {
+            margin-bottom: 16px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: var(--dark-text);
+            font-size: 1rem;
+        }
+
+        body.light-theme .form-group input, 
+        body.light-theme .form-group select,
+        body.light-theme .form-group textarea {
+            border: 1px solid rgba(0,0,0,0.2);
+            background: rgba(0,0,0,0.05);
+            color: var(--light-text);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(14, 165, 164, 0.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            fill: var(--primary);
+            margin-bottom: 16px;
+            opacity: 0.7;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        body.light-theme .tabs {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            cursor: pointer;
+            width: fit-content;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        body.light-theme .back-btn:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            margin-left: 8px;
+        }
+
+        .settings-group {
+            margin-bottom: 24px;
+            padding: 16px;
+            background: var(--dark-card);
+            border-radius: var(--radius);
+        }
+
+        body.light-theme .settings-group {
+            background: var(--light-card);
+        }
+
+        .settings-group h3 {
+            margin-bottom: 16px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            right: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(-26px);
+        }
+
+        .switch-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        body.light-theme .switch-container {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .switch-container:last-child {
+            border-bottom: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            background: #000;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            background: #fff;
+        }
+
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .chapter-header h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .content-type-badge {
+            background: var(--secondary);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .file-not-found {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: var(--radius);
+            margin: 20px 0;
+        }
+
+        .file-not-found h3 {
+            color: #ff5555;
+            margin-bottom: 8px;
+        }
+
+        .admin-badge {
+            background: var(--secondary);
+            color: #000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 16px;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .video-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .video-info {
+            flex: 1;
+        }
+
+        /* Video Player Controls */
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .video-container:hover .video-controls {
+            opacity: 1;
+        }
+
+        .video-controls button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .video-controls .progress-container {
+            flex: 1;
+            height: 5px;
+            background: #555;
+            border-radius: 5px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        .video-controls .progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 5px;
+            width: 0%;
+        }
+
+        .video-controls .time {
+            color: white;
+            font-size: 14px;
+            margin: 0 10px;
+        }
+
+        .video-controls .volume-container {
+            display: flex;
+            align-items: center;
+            margin: 0 10px;
+        }
+
+        .video-controls .volume-slider {
+            width: 60px;
+            margin: 0 5px;
+        }
+
+        /* Fullscreen styles */
+        .fullscreen-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            background: #000;
+        }
+
+        .fullscreen-video .video-container {
+            padding-bottom: 0;
+            height: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+
+        /* RTL adjustments */
+        body[dir="ltr"] .icon {
+            margin-left: 0;
+            margin-right: 16px;
+        }
+
+        body[dir="ltr"] .back-btn svg {
+            margin-left: 0;
+            margin-right: 8px;
+            transform: rotate(180deg);
+        }
+
+        body[dir="ltr"] .slider:before {
+            right: auto;
+            left: 4px;
+        }
+
+        body[dir="ltr"] input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        body[dir="ltr"] .whatsapp-btn {
+            left: auto;
+            right: 20px;
+        }
+        
+        body[dir="ltr"] .thumbnail {
+            margin-right: 0;
+            margin-left: 16px;
+        }
+        
+        body[dir="ltr"] .video-controls {
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-btn" onclick="openWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Main Views -->
+    <div id="homeView" class="container">
+        <div class="header">
+            <h1 id="appTitle">ایجو ہب پاکستان</h1>
+            <p id="appSubtitle">آف لائن تعلیمی ایپ</p>
+        </div>
+        <div class="grid">
+            <div class="card" onclick="showSubjects('9')">
+                <h3 id="class9Title">Class 9</h3>
+                <p id="class9Subtitle">جماعت نہم</p>
+            </div>
+            <div class="card" onclick="showSubjects('10')">
+                <h3 id="class10Title">Class 10</h3>
+                <p id="class10Subtitle">جماعت دہم</p>
+            </div>
+            <div class="card" onclick="showSubjects('11')">
+                <h3 id="class11Title">Class 11</h3>
+                <p id="class11Subtitle">جماعت یارہویں</p>
+            </div>
+            <div class="card" onclick="showSubjects('12')">
+                <h3 id="class12Title">Class 12</h3>
+                <p id="class12Subtitle">جماعت بارہویں</p>
+            </div>
+        </div>
+        
+        <div class="empty-state">
+            <i class="fas fa-graduation-cap" style="font-size: 80px; margin-bottom: 16px;"></i>
+            <h3 id="welcomeTitle">خوش آمدید!</h3>
+            <p id="welcomeSubtitle">اپنی کلاس منتخب کریں اور تعلیم شروع کریں</p>
+        </div>
+    </div>
+
+    <div id="subjectsView" class="container hidden">
+        <div class="back-btn" onclick="showHome()">
+            <i class="fas fa-arrow-right"></i>
+            <span id="backBtnText">واپس</span>
+        </div>
+        <div class="header">
+            <h1 id="classTitle">مضامین</h1>
+        </div>
+        <div class="grid" id="subjectsGrid"></div>
+    </div>
+
+    <div id="chaptersView" class="container hidden">
+        <div class="back-btn" onclick="showSubjects(currentClass)">
+            <i class="fas fa-arrow-right"></i>
+            <span id="backBtnText2">واپس</span>
+        </div>
+        <div class="header">
+            <h1 id="subjectTitle">ابواب</h1>
+        </div>
+        <input type="text" class="search-bar" id="searchInput" placeholder="ابواب تلاش کریں..." oninput="filterChapters()">
+        <div id="chaptersList"></div>
+    </div>
+
+    <div id="contentView" class="container hidden">
+        <div class="back-btn" onclick="showChapters(currentSubject)">
+            <i class="fas fa-arrow-right"></i>
+            <span id="backBtnText3">واپس</span>
+        </div>
+        <div class="chapter-header">
+            <h2 id="chapterTitle">مواد</h2>
+            <button class="btn" onclick="showUploadModal()" style="width: auto; padding: 8px 16px;">
+                <span class="admin-badge" id="adminBadge">ایڈمن</span> <span id="addContentBtn">نیا مواد شامل کریں</span>
+            </button>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('videos')" id="videosTabBtn">ویڈیوز</div>
+            <div class="tab" onclick="switchTab('pdfs')" id="pdfsTabBtn">پی ڈی ایف</div>
+            <div class="tab" onclick="switchTab('pastpapers')" id="pastpapersTabBtn">پچھلے امتحانات</div>
+            <div class="tab" onclick="switchTab('notes')" id="notesTabBtn">نوٹس</div>
+            <div class="tab" onclick="switchTab('books')" id="booksTabBtn">کتابیں</div>
+        </div>
+        
+        <div id="videosTab" class="tab-content">
+            <div id="videosList"></div>
+        </div>
+        
+        <div id="pdfsTab" class="tab-content hidden">
+            <div id="pdfsList"></div>
+        </div>
+        
+        <div id="pastpapersTab" class="tab-content hidden">
+            <div id="pastPapersList"></div>
+        </div>
+        
+        <div id="notesTab" class="tab-content hidden">
+            <div id="notesList"></div>
+        </div>
+        
+        <div id="booksTab" class="tab-content hidden">
+            <div id="booksList"></div>
+        </div>
+    </div>
+
+    <div id="videoPlayerView" class="container hidden">
+        <div class="back-btn" onclick="showContent(currentChapter)">
+            <i class="fas fa-arrow-right"></i>
+            <span id="backBtnText4">واپس</span>
+        </div>
+        <div class="video-container" id="videoContainer">
+            <video id="videoPlayer"></video>
+            <div class="video-controls" id="videoControls">
+                <button id="playPauseBtn"><i class="fas fa-play"></i></button>
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                <div class="time" id="currentTime">0:00</div>
+                <div class="time">/</div>
+                <div class="time" id="durationTime">0:00</div>
+                <div class="volume-container">
+                    <button id="muteBtn"><i class="fas fa-volume-up"></i></button>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+                </div>
+                <button id="fullscreenBtn"><i class="fas fa-expand"></i></button>
+            </div>
+        </div>
+        <h2 id="videoTitle">ویڈیو کا عنوان</h2>
+    </div>
+
+    <div id="pdfViewerView" class="container hidden">
+        <div class="back-btn" onclick="showContent(currentChapter)">
+            <i class="fas fa-arrow-right"></i>
+            <span id="backBtnText5">واپس</span>
+        </div>
+        <iframe id="pdfViewer" class="pdf-viewer"></iframe>
+        <h2 id="pdfTitle">پی ڈی ایف کا عنوان</h2>
+    </div>
+
+    <div id="libraryView" class="container hidden">
+        <div class="header">
+            <h1 id="libraryTitle">میری لائبریری</h1>
+        </div>
+        <div class="empty-state">
+            <i class="fas fa-book" style="font-size: 80px; margin-bottom: 16px;"></i>
+            <h3 id="libraryEmptyTitle">محفوظ کردہ آئٹمز نہیں ہیں</h3>
+            <p id="libraryEmptySubtitle">آپ کے محفوظ کردہ ویڈیوز اور پی ڈی ایف یہاں ظاہر ہوں گے</p>
+        </div>
+    </div>
+
+    <div id="settingsView" class="container hidden">
+        <div class="header">
+            <h1 id="settingsTitle">ترتیبات</h1>
+        </div>
+        
+        <div class="settings-group">
+            <h3 id="displaySettingsTitle">ڈسپلے</h3>
+            <div class="switch-container">
+                <span id="darkThemeText">ڈارک تھیم</span>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle" onchange="toggleTheme()" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="switch-container">
+                <span id="languageText">اردو زبان</span>
+                <label class="switch">
+                    <input type="checkbox" id="languageToggle" onchange="toggleLanguage()" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="switch-container">
+                <span id="rtlText">LTR ترتیب</span>
+                <label class="switch">
+                    <input type="checkbox" id="rtlToggle" onchange="toggleRTL()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="settings-group">
+            <h3 id="dataSettingsTitle">ڈیٹا</h3>
+            <button class="btn btn-outline" onclick="backupData()" id="backupBtn">ڈیٹا بیک اپ کریں</button>
+            <button class="btn btn-outline" style="margin-top: 12px" onclick="restoreData()" id="restoreBtn">ڈیٹا ریسٹور کریں</button>
+        </div>
+        
+        <div class="settings-group">
+            <h3 id="aboutTitle">بارے میں</h3>
+            <p id="appName">ایجو ہب پاکستان - آف لائن</p>
+            <p id="appVersion">ورژن 1.0</p>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2 id="adminLoginTitle">ایڈمن لاگ ان</h2>
+            <div class="form-group">
+                <label id="passwordLabel">پاس ورڈ</label>
+                <input type="password" id="adminPassword" placeholder="پاس ورڈ درج کریں">
+            </div>
+            <button class="btn" onclick="checkPassword()" id="loginBtn">لاگ ان</button>
+            <button class="btn btn-outline" onclick="closeModal('loginModal')" id="cancelBtn">منسوخ کریں</button>
+        </div>
+    </div>
+
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <h2 id="uploadTitle">نیا مواد شامل کریں</h2>
+            <div class="form-group">
+                <label id="classLabel">کلاس</label>
+                <select id="uploadClass">
+                    <option value="9" id="class9Option">Class 9</option>
+                    <option value="10" id="class10Option">Class 10</option>
+                    <option value="11" id="class11Option">Class 11</option>
+                    <option value="12" id="class12Option">Class 12</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label id="subjectLabel">موضوع</label>
+                <select id="uploadSubject">
+                    <option value="physics" id="physicsOption">فزکس</option>
+                    <option value="chemistry" id="chemistryOption">کیمسٹری</option>
+                    <option value="biology" id="biologyOption">حیاتیات</option>
+                    <option value="math" id="mathOption">ریاضی</option>
+                    <option value="computer" id="computerOption">کمپیوٹر سائنس</option>
+                    <option value="english" id="englishOption">انگریزی</option>
+                    <option value="urdu" id="urduOption">اردو</option>
+                    <option value="islamiat" id="islamiatOption">اسلامیات</option>
+                    <option value="pakistan-studies" id="pakistanStudiesOption">پاکستان کے مطالعات</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label id="chapterLabel">باب</label>
+                <input type="text" id="uploadChapter" placeholder="باب کا عنوان">
+            </div>
+            <div class="form-group">
+                <label id="contentTypeLabel">مواد کی قسم</label>
+                <select id="contentType">
+                    <option value="video" id="videoOption">ویڈیو</option>
+                    <option value="pdf" id="pdfOption">پی ڈی ایف</option>
+                    <option value="past-paper" id="pastPaperOption">پچھلا امتحان</option>
+                    <option value="notes" id="notesOption">نوٹس</option>
+                    <option value="book" id="bookOption">کتاب</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label id="fileLabel">فائل</label>
+                <input type="file" id="uploadFile">
+            </div>
+            <button class="btn" onclick="uploadContent()" id="uploadBtn">اپ لوڈ کریں</button>
+            <button class="btn btn-outline" onclick="closeModal('uploadModal')" id="cancelUploadBtn">منسوخ کریں</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <div class="nav-item active" onclick="navigate('home')">
+            <i class="fas fa-home"></i>
+            <span id="homeNav">ہوم</span>
+        </div>
+        <div class="nav-item" onclick="navigate('library')">
+            <i class="fas fa-book"></i>
+            <span id="libraryNav">لائبریری</span>
+        </div>
+        <div class="nav-item" onclick="navigate('settings')">
+            <i class="fas fa-cog"></i>
+            <span id="settingsNav">ترتیبات</span>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentView = 'home';
+        let currentClass = '';
+        let currentSubject = '';
+        let currentChapter = '';
+        let db = null;
+        let uploadedVideos = [];
+        let uploadedPdfs = [];
+        let isFullscreen = false;
+        let isPlaying = false;
+        
+        // Sample data structure
+        const sampleData = {
+            classes: {
+                '9': {
+                    name: 'Class 9',
+                    name_ur: 'جماعت 9',
+                    subjects: {
+                        'physics': {
+                            name: 'Physics',
+                            name_ur: 'فزکس',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Kinematics',
+                                    title_ur: 'حرکت کا قانون',
+                                    videos: [
+                                        {
+                                            id: 'v1',
+                                            title: 'Introduction to Kinematics',
+                                            title_ur: 'حرکت کا تعارف',
+                                            file: 'app_data/videos/9_physics_kinematics_intro.mp4',
+                                            thumbnail: 'app_data/thumbnails/9_physics_kinematics_intro.jpg'
+                                        }
+                                    ],
+                                    pdfs: [
+                                        {
+                                            id: 'p1',
+                                            title: 'Kinematics Notes',
+                                            title_ur: 'حرکت کے نوٹس',
+                                            file: 'app_data/pdfs/9_physics_kinematics_notes.pdf',
+                                            type: 'notes'
+                                        }
+                                    ],
+                                    past_papers: [
+                                        {
+                                            id: 'pp1',
+                                            title: 'Past Paper 2021',
+                                            title_ur: 'پچھلا امتحان 2021',
+                                            file: 'app_data/pdfs/9_physics_pp_2021.pdf',
+                                            type: 'past_paper',
+                                            year: 2021
+                                        }
+                                    ],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'chemistry': {
+                            name: 'Chemistry',
+                            name_ur: 'کیمسٹری',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Atomic Structure',
+                                    title_ur: 'ایٹم کی ساخت',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'biology': {
+                            name: 'Biology',
+                            name_ur: 'حیاتیات',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Cell Biology',
+                                    title_ur: 'سیل کی حیاتیات',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'math': {
+                            name: 'Mathematics',
+                            name_ur: 'ریاضی',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Algebra',
+                                    title_ur: 'الجبرا',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        }
+                    }
+                },
+                '10': {
+                    name: 'Class 10',
+                    name_ur: 'جماعت 10',
+                    subjects: {
+                        'biology': {
+                            name: 'Biology',
+                            name_ur: 'حیاتیات',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Cell Biology',
+                                    title_ur: 'سیل کی حیاتیات',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'math': {
+                            name: 'Mathematics',
+                            name_ur: 'ریاضی',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Algebra',
+                                    title_ur: 'الجبرا',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'english': {
+                            name: 'English',
+                            name_ur: 'انگریزی',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Literature',
+                                    title_ur: 'ادبیات',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'urdu': {
+                            name: 'Urdu',
+                            name_ur: 'اردو',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Poetry',
+                                    title_ur: 'نظمیں',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        }
+                    }
+                },
+                '11': {
+                    name: 'Class 11',
+                    name_ur: 'جماعت 11',
+                    subjects: {
+                        'physics': {
+                            name: 'Physics',
+                            name_ur: 'فزکس',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Mechanics',
+                                    title_ur: 'میکانکس',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'chemistry': {
+                            name: 'Chemistry',
+                            name_ur: 'کیمسٹری',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Chemical Bonding',
+                                    title_ur: 'کیمیائی بانڈنگ',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'biology': {
+                            name: 'Biology',
+                            name_ur: 'حیاتیات',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Biochemistry',
+                                    title_ur: 'حیاتی کیمسٹری',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'math': {
+                            name: 'Mathematics',
+                            name_ur: 'ریاضی',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Calculus',
+                                    title_ur: 'حسابان',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        }
+                    }
+                },
+                '12': {
+                    name: 'Class 12',
+                    name_ur: 'جماعت 12',
+                    subjects: {
+                        'math': {
+                            name: 'Mathematics',
+                            name_ur: 'ریاضی',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Calculus',
+                                    title_ur: 'حسابان',
+                                    videos: [
+                                        {
+                                            id: 'v1',
+                                            title: 'Integration Basics',
+                                            title_ur: 'انضمام کی بنیادی باتیں',
+                                            file: 'app_data/videos/12_math_integration_basics.mp4',
+                                            thumbnail: 'app_data/thumbnails/12_math_integration_basics.jpg'
+                                        }
+                                    ],
+                                    pdfs: [
+                                        {
+                                            id: 'p1',
+                                            title: 'Calculus Book Chapter 8',
+                                            title_ur: 'حسابان کی کتاب اباب 8',
+                                            file: 'app_data/pdfs/12_math_book_ch8.pdf',
+                                            type: 'book'
+                                        }
+                                    ],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'physics': {
+                            name: 'Physics',
+                            name_ur: 'فزکس',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Electromagnetism',
+                                    title_ur: 'برق و مغناطیسیت',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'chemistry': {
+                            name: 'Chemistry',
+                            name_ur: 'کیمسٹری',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Organic Chemistry',
+                                    title_ur: 'ارگینک کیمسٹری',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        },
+                        'biology': {
+                            name: 'Biology',
+                            name_ur: 'حیاتیات',
+                            chapters: [
+                                {
+                                    id: 'ch1',
+                                    title: 'Genetics',
+                                    title_ur: 'وراثت',
+                                    videos: [],
+                                    pdfs: [],
+                                    past_papers: [],
+                                    books: [],
+                                    notes: []
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        };
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load settings
+            const theme = localStorage.getItem('theme') || 'dark';
+            const language = localStorage.getItem('language') || 'ur';
+            const isRTL = localStorage.getItem('rtl') === 'true';
+            
+            if (theme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').checked = false;
+            }
+            
+            if (language === 'en') {
+                document.getElementById('languageToggle').checked = false;
+                document.body.setAttribute('lang', 'en');
+                document.body.setAttribute('dir', 'ltr');
+                updateLanguage('en');
+            } else {
+                document.body.setAttribute('lang', 'ur');
+                document.body.setAttribute('dir', 'rtl');
+                updateLanguage('ur');
+            }
+            
+            if (isRTL) {
+                document.getElementById('rtlToggle').checked = true;
+                document.body.setAttribute('dir', 'ltr');
+            }
+            
+            // Setup video player controls
+            setupVideoPlayer();
+            
+            // Show home view
+            showHome();
+        });
+
+        // Navigation functions
+        function navigate(view) {
+            // Hide all views
+            document.querySelectorAll('.container').forEach(el => {
+                if (!el.classList.contains('nav')) {
+                    el.classList.add('hidden');
+                }
+            });
+            
+            // Show selected view
+            document.getElementById(view + 'View').classList.remove('hidden');
+            currentView = view;
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        function showHome() {
+            navigate('home');
+        }
+
+        function showSubjects(classId) {
+            currentClass = classId;
+            const classData = sampleData.classes[classId];
+            document.getElementById('classTitle').textContent = 
+                localStorage.getItem('language') === 'ur' ? classData.name_ur : classData.name;
+            
+            const grid = document.getElementById('subjectsGrid');
+            grid.innerHTML = '';
+            
+            Object.keys(classData.subjects).forEach(subjectId => {
+                const subject = classData.subjects[subjectId];
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>${localStorage.getItem('language') === 'ur' ? subject.name_ur : subject.name}</h3>
+                    <p>${Object.keys(subject.chapters).length} اباب</p>
+                `;
+                card.onclick = () => showChapters(subjectId);
+                grid.appendChild(card);
+            });
+            
+            navigate('subjects');
+        }
+
+        function showChapters(subjectId) {
+            currentSubject = subjectId;
+            const subject = sampleData.classes[currentClass].subjects[subjectId];
+            document.getElementById('subjectTitle').textContent = 
+                localStorage.getItem('language') === 'ur' ? subject.name_ur : subject.name;
+            
+            const list = document.getElementById('chaptersList');
+            list.innerHTML = '';
+            
+            if (subject.chapters.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-book-open" style="font-size: 80px; margin-bottom: 16px;"></i>
+                        <h3>${localStorage.getItem('language') === 'ur' ? 'ابواب دستیاب نہیں ہیں' : 'Chapters not available'}</h3>
+                        <p>${localStorage.getItem('language') === 'ur' ? 'مواد جلد شامل کیا جائے گا' : 'Content will be added soon'}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            subject.chapters.forEach(chapter => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div class="icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="content-info">
+                        <h4>${localStorage.getItem('language') === 'ur' ? chapter.title_ur : chapter.title}</h4>
+                        <p>${chapter.videos.length} ${localStorage.getItem('language') === 'ur' ? 'ویڈیوز' : 'Videos'}, ${chapter.pdfs.length + chapter.past_papers.length + chapter.books.length + chapter.notes.length} ${localStorage.getItem('language') === 'ur' ? 'پی ڈی ایف' : 'PDFs'}</p>
+                    </div>
+                `;
+                item.onclick = () => showContent(chapter);
+                list.appendChild(item);
+            });
+            
+            navigate('chapters');
+        }
+
+        function showContent(chapter) {
+            currentChapter = chapter;
+            document.getElementById('chapterTitle').textContent = 
+                localStorage.getItem('language') === 'ur' ? chapter.title_ur : chapter.title;
+            
+            // Show videos
+            const videosList = document.getElementById('videosList');
+            videosList.innerHTML = '';
+            
+            // Combine sample videos with uploaded videos
+            const allVideos = [...chapter.videos, ...uploadedVideos.filter(v => v.chapterId === chapter.id)];
+            
+            if (allVideos.length === 0) {
+                videosList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-video" style="font-size: 80px; margin-bottom: 16px;"></i>
+                        <h3>${localStorage.getItem('language') === 'ur' ? 'ویڈیوز دستیاب نہیں ہیں' : 'Videos not available'}</h3>
+                        <p>${localStorage.getItem('language') === 'ur' ? 'مواد جلد شامل کیا جائے گا' : 'Content will be added soon'}</p>
+                    </div>
+                `;
+            } else {
+                allVideos.forEach(video => {
+                    const item = document.createElement('div');
+                    item.className = 'list-item video-item';
+                    item.innerHTML = `
+                        <div class="thumbnail">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="video-info">
+                            <h4>${localStorage.getItem('language') === 'ur' ? video.title_ur : video.title}</h4>
+                            <p>${localStorage.getItem('language') === 'ur' ? 'ویڈیو' : 'Video'}</p>
+                        </div>
+                    `;
+                    item.onclick = () => playVideo(video);
+                    videosList.appendChild(item);
+                });
+            }
+            
+            // Show PDFs
+            const pdfsList = document.getElementById('pdfsList');
+            pdfsList.innerHTML = '';
+            
+            // Combine sample PDFs with uploaded PDFs
+            const allPdfs = [...chapter.pdfs, ...uploadedPdfs.filter(p => p.chapterId === chapter.id && p.type === 'pdf')];
+            
+            if (allPdfs.length === 0) {
+                pdfsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-pdf" style="font-size: 80px; margin-bottom: 16px;"></i>
+                        <h3>${localStorage.getItem('language') === 'ur' ? 'پی ڈی ایف دستیاب نہیں ہیں' : 'PDFs not available'}</h3>
+                        <p>${localStorage.getItem('language') === 'ur' ? 'مواد جلد شامل کیا جائے گا' : 'Content will be added soon'}</p>
+                    </div>
+                `;
+            } else {
+                allPdfs.forEach(pdf => {
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `
+                        <div class="icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="content-info">
+                            <h4>${localStorage.getItem('language') === 'ur' ? pdf.title_ur : pdf.title}</h4>
+                            <p>${pdf.type.charAt(0).toUpperCase() + pdf.type.slice(1)}</p>
+                        </div>
+                    `;
+                    item.onclick = () => viewPdf(pdf);
+                    pdfsList.appendChild(item);
+                });
+            }
+            
+            // Show Past Papers
+            const pastPapersList = document.getElementById('pastPapersList');
+            pastPapersList.innerHTML = '';
+            
+            const pastPapers = [...chapter.past_papers, ...uploadedPdfs.filter(p => p.chapterId === chapter.id && p.type === 'past-paper')];
+            
+            if (pastPapers.length === 0) {
+                pastPapersList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-alt" style="font-size: 80px; margin-bottom: 16px;"></i>
+                        <h3>${localStorage.getItem('language') === 'ur' ? 'پچھلے امتحانات دستیاب نہیں ہیں' : 'Past papers not available'}</h3>
+                        <p>${localStorage.getItem('language') === 'ur' ? 'مواد جلد شامل کیا جائے گا' : 'Content will be added soon'}</p>
+                    </div>
+                `;
+            } else {
+                pastPapers.forEach(pdf => {
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `
+                        <div class="icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="content-info">
+                            <h4>${localStorage.getItem('language') === 'ur' ? pdf.title_ur : pdf.title}</h4>
+                            <p>${localStorage.getItem('language') === 'ur' ? 'پچھلا امتحان' : 'Past Paper'} (${pdf.year})</p>
+                        </div>
+                    `;
+                    item.onclick = () => viewPdf(pdf);
+                    pastPapersList.appendChild(item);
+                });
+            }
+            
+            // Show Notes
+            const notesList = document.getElementById('notesList');
+            notesList.innerHTML = '';
+            
+            const notes = [...chapter.notes, ...uploadedPdfs.filter(p => p.chapterId === chapter.id && p.type === 'notes')];
+            
+            if (notes.length === 0) {
+                notesList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-sticky-note" style="font-size: 80px; margin-bottom: 16px;"></i>
+                        <h3>${localStorage.getItem('language') === 'ur' ? 'نوٹس دستیاب نہیں ہیں' : 'Notes not available'}</h3>
+                        <p>${localStorage.getItem('language') === 'ur' ? 'مواد جلد شامل کیا جائے گا' : 'Content will be added soon'}</p>
+                    </div>
+                `;
+            } else {
+                notes.forEach(pdf => {
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `
+                        <div class="icon">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                        <div class="content-info">
+                            <h4>${localStorage.getItem('language') === 'ur' ? pdf.title_ur : pdf.title}</h4>
+                            <p>${localStorage.getItem('language') === 'ur' ? 'نوٹس' : 'Notes'}</p>
+                        </div>
+                    `;
+                    item.onclick = () => viewPdf(pdf);
+                    notesList.appendChild(item);
+                });
+            }
+            
+            // Show Books
+            const booksList = document.getElementById('booksList');
+            booksList.innerHTML = '';
+            
+            const books = [...chapter.books, ...uploadedPdfs.filter(p => p.chapterId === chapter.id && p.type === 'book')];
+            
+            if (books.length === 0) {
+                booksList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-book" style="font-size: 80px; margin-bottom: 16px;"></i>
+                        <h3>${localStorage.getItem('language') === 'ur' ? 'کتابیں دستیاب نہیں ہیں' : 'Books not available'}</h3>
+                        <p>${localStorage.getItem('language') === 'ur' ? 'مواد جلد شامل کیا جائے گا' : 'Content will be added soon'}</p>
+                    </div>
+                `;
+            } else {
+                books.forEach(pdf => {
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `
+                        <div class="icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="content-info">
+                            <h4>${localStorage.getItem('language') === 'ur' ? pdf.title_ur : pdf.title}</h4>
+                            <p>${localStorage.getItem('language') === 'ur' ? 'کتاب' : 'Book'}</p>
+                        </div>
+                    `;
+                    item.onclick = () => viewPdf(pdf);
+                    booksList.appendChild(item);
+                });
+            }
+            
+            // Show first tab
+            switchTab('videos');
+            navigate('content');
+        }
+
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            // Show selected tab content
+            document.getElementById('videosTab').classList.add('hidden');
+            document.getElementById('pdfsTab').classList.add('hidden');
+            document.getElementById('pastpapersTab').classList.add('hidden');
+            document.getElementById('notesTab').classList.add('hidden');
+            document.getElementById('booksTab').classList.add('hidden');
+            document.getElementById(tab + 'Tab').classList.remove('hidden');
+        }
+
+        function playVideo(video) {
+            document.getElementById('videoTitle').textContent = 
+                localStorage.getItem('language') === 'ur' ? video.title_ur : video.title;
+            
+            const videoPlayer = document.getElementById('videoPlayer');
+            
+            // For uploaded videos, create a blob URL
+            if (video.blob) {
+                videoPlayer.src = URL.createObjectURL(video.blob);
+            } 
+            // For sample videos, check if file exists
+            else if (video.file) {
+                videoPlayer.src = video.file;
+            } else {
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'فائل دستیاب نہیں ہے' : 'File not available');
+                return;
+            }
+            
+            // Reset player state
+            videoPlayer.load();
+            videoPlayer.currentTime = 0;
+            
+            // Update controls
+            document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-pause"></i>';
+            isPlaying = true;
+            
+            navigate('videoPlayer');
+        }
+
+        function viewPdf(pdf) {
+            document.getElementById('pdfTitle').textContent = 
+                localStorage.getItem('language') === 'ur' ? pdf.title_ur : pdf.title;
+            
+            // For uploaded PDFs, create a blob URL
+            if (pdf.blob) {
+                const pdfViewer = document.getElementById('pdfViewer');
+                pdfViewer.src = URL.createObjectURL(pdf.blob);
+            } 
+            // For sample PDFs, check if file exists
+            else if (pdf.file) {
+                const pdfViewer = document.getElementById('pdfViewer');
+                pdfViewer.src = pdf.file;
+            } else {
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'فائل دستیاب نہیں ہے' : 'File not available');
+                return;
+            }
+            
+            navigate('pdfViewer');
+        }
+
+        // Admin functions
+        function showUploadModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === 'riazkhan1122@') {
+                closeModal('loginModal');
+                document.getElementById('uploadModal').style.display = 'flex';
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'لاگ ان کامیاب!' : 'Login successful!');
+            } else {
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'غلط پاس ورڈ۔ براہ کرم دوبارہ کوشش کریں۔' : 'Incorrect password. Please try again.');
+            }
+        }
+
+        function uploadContent() {
+            const fileInput = document.getElementById('uploadFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'براہ کرم ایک فائل منتخب کریں' : 'Please select a file');
+                return;
+            }
+            
+            const classId = document.getElementById('uploadClass').value;
+            const subjectId = document.getElementById('uploadSubject').value;
+            const chapterTitle = document.getElementById('uploadChapter').value;
+            const contentType = document.getElementById('contentType').value;
+            
+            if (!chapterTitle) {
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'باب کا عنوان درج کریں' : 'Please enter chapter title');
+                return;
+            }
+            
+            // Create a new chapter if it doesn't exist
+            let chapter = sampleData.classes[classId].subjects[subjectId].chapters.find(ch => ch.title === chapterTitle);
+            if (!chapter) {
+                chapter = {
+                    id: 'ch' + Date.now(),
+                    title: chapterTitle,
+                    title_ur: chapterTitle,
+                    videos: [],
+                    pdfs: [],
+                    past_papers: [],
+                    books: [],
+                    notes: []
+                };
+                sampleData.classes[classId].subjects[subjectId].chapters.push(chapter);
+            }
+            
+            // Handle video upload
+            if (contentType === 'video') {
+                const video = {
+                    id: 'v' + Date.now(),
+                    title: file.name,
+                    title_ur: file.name,
+                    blob: file,
+                    chapterId: chapter.id
+                };
+                uploadedVideos.push(video);
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'ویڈیو کامیابی سے اپ لوڈ ہو گیا!' : 'Video uploaded successfully!');
+            } 
+            // Handle PDF upload
+            else {
+                const pdf = {
+                    id: 'p' + Date.now(),
+                    title: file.name,
+                    title_ur: file.name,
+                    blob: file,
+                    type: contentType,
+                    chapterId: chapter.id
+                };
+                uploadedPdfs.push(pdf);
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'پی ڈی ایف کامیابی سے اپ لوڈ ہو گیا!' : 'PDF uploaded successfully!');
+            }
+            
+            closeModal('uploadModal');
+            fileInput.value = '';
+            document.getElementById('uploadChapter').value = '';
+        }
+
+        // Settings functions
+        function toggleTheme() {
+            const isChecked = document.getElementById('themeToggle').checked;
+            if (isChecked) {
+                document.body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'ڈارک تھیم فعال ہو گیا' : 'Dark theme activated');
+            } else {
+                document.body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'لائٹ تھیم فعال ہو گیا' : 'Light theme activated');
+            }
+        }
+
+        function toggleLanguage() {
+            const isChecked = document.getElementById('languageToggle').checked;
+            if (isChecked) {
+                localStorage.setItem('language', 'ur');
+                document.body.setAttribute('lang', 'ur');
+                document.body.setAttribute('dir', 'rtl');
+                updateLanguage('ur');
+                showToast('اردو زبان فعال ہو گئی');
+            } else {
+                localStorage.setItem('language', 'en');
+                document.body.setAttribute('lang', 'en');
+                document.body.setAttribute('dir', 'ltr');
+                updateLanguage('en');
+                showToast('English language activated');
+            }
+        }
+
+        function toggleRTL() {
+            const isChecked = document.getElementById('rtlToggle').checked;
+            localStorage.setItem('rtl', isChecked);
+            if (isChecked) {
+                document.body.setAttribute('dir', 'ltr');
+                showToast('LTR ترتیب فعال ہو گئی');
+            } else {
+                document.body.setAttribute('dir', 'rtl');
+                showToast('RTL ترتیب فعال ہو گئی');
+            }
+        }
+
+        function backupData() {
+            showToast(localStorage.getItem('language') === 'ur' ? 
+                'ڈیٹا بیک اپ کیا جا رہا ہے...' : 'Backing up data...');
+            // In a real app, this would backup data to a file
+            setTimeout(() => {
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'ڈیٹا بیک اپ مکمل ہو گیا!' : 'Data backup completed!');
+            }, 1500);
+        }
+
+        function restoreData() {
+            showToast(localStorage.getItem('language') === 'ur' ? 
+                'ڈیٹا ریسٹور کیا جا رہا ہے...' : 'Restoring data...');
+            // In a real app, this would restore data from a file
+            setTimeout(() => {
+                showToast(localStorage.getItem('language') === 'ur' ? 
+                    'ڈیٹا ریسٹور مکمل ہو گیا!' : 'Data restore completed!');
+            }, 1500);
+        }
+
+        // WhatsApp function
+        function openWhatsApp() {
+            window.open('https://wa.me/923473575914', '_blank');
+        }
+
+        // Search function
+        function filterChapters() {
+            const searchTerm = document.querySelector('.search-bar').value.toLowerCase();
+            const items = document.querySelectorAll('#chaptersList .list-item');
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Video player setup
+        function setupVideoPlayer() {
+            const video = document.getElementById('videoPlayer');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const progressBar = document.getElementById('progressBar');
+            const progressContainer = document.getElementById('progressContainer');
+            const currentTimeEl = document.getElementById('currentTime');
+            const durationTimeEl = document.getElementById('durationTime');
+            const muteBtn = document.getElementById('muteBtn');
+            const volumeSlider = document.getElementById('volumeSlider');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const videoContainer = document.getElementById('videoContainer');
+            
+            // Play/Pause
+            playPauseBtn.addEventListener('click', () => {
+                if (video.paused) {
+                    video.play();
+                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    isPlaying = true;
+                } else {
+                    video.pause();
+                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    isPlaying = false;
+                }
+            });
+            
+            // Update progress bar
+            video.addEventListener('timeupdate', () => {
+                const percent = (video.currentTime / video.duration) * 100;
+                progressBar.style.width = `${percent}%`;
+                
+                // Update time display
+                currentTimeEl.textContent = formatTime(video.currentTime);
+                if (!isNaN(video.duration)) {
+                    durationTimeEl.textContent = formatTime(video.duration);
+                }
+            });
+            
+            // Seek functionality
+            progressContainer.addEventListener('click', (e) => {
+                const width = progressContainer.clientWidth;
+                const clickX = e.offsetX;
+                const duration = video.duration;
+                
+                video.currentTime = (clickX / width) * duration;
+            });
+            
+            // Volume control
+            volumeSlider.addEventListener('input', () => {
+                video.volume = volumeSlider.value;
+                updateMuteButton();
+            });
+            
+            // Mute/unmute
+            muteBtn.addEventListener('click', () => {
+                video.muted = !video.muted;
+                updateMuteButton();
+            });
+            
+            // Fullscreen
+            fullscreenBtn.addEventListener('click', () => {
+                if (!isFullscreen) {
+                    if (videoContainer.requestFullscreen) {
+                        videoContainer.requestFullscreen();
+                    } else if (videoContainer.mozRequestFullScreen) {
+                        videoContainer.mozRequestFullScreen();
+                    } else if (videoContainer.webkitRequestFullscreen) {
+                        videoContainer.webkitRequestFullscreen();
+                    } else if (videoContainer.msRequestFullscreen) {
+                        videoContainer.msRequestFullscreen();
+                    }
+                    isFullscreen = true;
+                    fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.mozCancelFullScreen) {
+                        document.mozCancelFullScreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                    isFullscreen = false;
+                    fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+                }
+            });
+            
+            // Handle fullscreen change
+            document.addEventListener('fullscreenchange', handleFullscreenChange);
+            document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+            document.addEventListener('mozfullscreenchange', handleFullscreenChange);
+            document.addEventListener('MSFullscreenChange', handleFullscreenChange);
+            
+            // Update time display when metadata is loaded
+            video.addEventListener('loadedmetadata', () => {
+                durationTimeEl.textContent = formatTime(video.duration);
+            });
+            
+            // Handle video end
+            video.addEventListener('ended', () => {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                isPlaying = false;
+            });
+        }
+        
+        function updateMuteButton() {
+            const muteBtn = document.getElementById('muteBtn');
+            const video = document.getElementById('videoPlayer');
+            
+            if (video.muted || video.volume === 0) {
+                muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else if (video.volume > 0.5) {
+                muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                muteBtn.innerHTML = '<i class="fas fa-volume-down"></i>';
+            }
+        }
+        
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            seconds = Math.floor(seconds % 60);
+            return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        }
+        
+        function handleFullscreenChange() {
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const videoContainer = document.getElementById('videoContainer');
+            
+            if (document.fullscreenElement || 
+                document.webkitFullscreenElement || 
+                document.mozFullScreenElement ||
+                document.msFullscreenElement) {
+                isFullscreen = true;
+                videoContainer.classList.add('fullscreen-video');
+                fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            } else {
+                isFullscreen = false;
+                videoContainer.classList.remove('fullscreen-video');
+                fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            }
+        }
+
+        // Language update function
+        function updateLanguage(lang) {
+            const translations = {
+                'ur': {
+                    'appTitle': 'ایجو ہب پاکستان',
+                    'appSubtitle': 'آف لائن تعلیمی ایپ',
+                    'class9Title': 'Class 9',
+                    'class9Subtitle': 'جماعت نہم',
+                    'class10Title': 'Class 10',
+                    'class10Subtitle': 'جماعت دہم',
+                    'class11Title': 'Class 11',
+                    'class11Subtitle': 'جماعت یارہویں',
+                    'class12Title': 'Class 12',
+                    'class12Subtitle': 'جماعت بارہویں',
+                    'welcomeTitle': 'خوش آمدید!',
+                    'welcomeSubtitle': 'اپنی کلاس منتخب کریں اور تعلیم شروع کریں',
+                    'backBtnText': 'واپس',
+                    'classTitle': 'مضامین',
+                    'subjectTitle': 'ابواب',
+                    'searchInput': 'ابواب تلاش کریں...',
+                    'chapterTitle': 'مواد',
+                    'adminBadge': 'ایڈمن',
+                    'addContentBtn': 'نیا مواد شامل کریں',
+                    'videosTabBtn': 'ویڈیوز',
+                    'pdfsTabBtn': 'پی ڈی ایف',
+                    'pastpapersTabBtn': 'پچھلے امتحانات',
+                    'notesTabBtn': 'نوٹس',
+                    'booksTabBtn': 'کتابیں',
+                    'videoTitle': 'ویڈیو کا عنوان',
+                    'pdfTitle': 'پی ڈی ایف کا عنوان',
+                    'libraryTitle': 'میری لائبریری',
+                    'libraryEmptyTitle': 'محفوظ کردہ آئٹمز نہیں ہیں',
+                    'libraryEmptySubtitle': 'آپ کے محفوظ کردہ ویڈیوز اور پی ڈی ایف یہاں ظاہر ہوں گے',
+                    'settingsTitle': 'ترتیبات',
+                    'displaySettingsTitle': 'ڈسپلے',
+                    'darkThemeText': 'ڈارک تھیم',
+                    'languageText': 'اردو زبان',
+                    'rtlText': 'LTR ترتیب',
+                    'dataSettingsTitle': 'ڈیٹا',
+                    'backupBtn': 'ڈیٹا بیک اپ کریں',
+                    'restoreBtn': 'ڈیٹا ریسٹور کریں',
+                    'aboutTitle': 'بارے میں',
+                    'appName': 'ایجو ہب پاکستان - آف لائن',
+                    'appVersion': 'ورژن 1.0',
+                    'adminLoginTitle': 'ایڈمن لاگ ان',
+                    'passwordLabel': 'پاس ورڈ',
+                    'loginBtn': 'لاگ ان',
+                    'cancelBtn': 'منسوخ کریں',
+                    'uploadTitle': 'نیا مواد شامل کریں',
+                    'classLabel': 'کلاس',
+                    'class9Option': 'Class 9',
+                    'class10Option': 'Class 10',
+                    'class11Option': 'Class 11',
+                    'class12Option': 'Class 12',
+                    'subjectLabel': 'موضوع',
+                    'physicsOption': 'فزکس',
+                    'chemistryOption': 'کیمسٹری',
+                    'biologyOption': 'حیاتیات',
+                    'mathOption': 'ریاضی',
+                    'computerOption': 'کمپیوٹر سائنس',
+                    'englishOption': 'انگریزی',
+                    'urduOption': 'اردو',
+                    'islamiatOption': 'اسلامیات',
+                    'pakistanStudiesOption': 'پاکستان کے مطالعات',
+                    'chapterLabel': 'باب',
+                    'contentTypeLabel': 'مواد کی قسم',
+                    'videoOption': 'ویڈیو',
+                    'pdfOption': 'پی ڈی ایف',
+                    'pastPaperOption': 'پچھلا امتحان',
+                    'notesOption': 'نوٹس',
+                    'bookOption': 'کتاب',
+                    'fileLabel': 'فائل',
+                    'uploadBtn': 'اپ لوڈ کریں',
+                    'cancelUploadBtn': 'منسوخ کریں',
+                    'homeNav': 'ہوم',
+                    'libraryNav': 'لائبریری',
+                    'settingsNav': 'ترتیبات'
+                },
+                'en': {
+                    'appTitle': 'EduHub Pakistan',
+                    'appSubtitle': 'Offline Educational App',
+                    'class9Title': 'Class 9',
+                    'class9Subtitle': 'Class 9',
+                    'class10Title': 'Class 10',
+                    'class10Subtitle': 'Class 10',
+                    'class11Title': 'Class 11',
+                    'class11Subtitle': 'Class 11',
+                    'class12Title': 'Class 12',
+                    'class12Subtitle': 'Class 12',
+                    'welcomeTitle': 'Welcome!',
+                    'welcomeSubtitle': 'Select your class and start learning',
+                    'backBtnText': 'Back',
+                    'classTitle': 'Subjects',
+                    'subjectTitle': 'Chapters',
+                    'searchInput': 'Search chapters...',
+                    'chapterTitle': 'Content',
+                    'adminBadge': 'Admin',
+                    'addContentBtn': 'Add New Content',
+                    'videosTabBtn': 'Videos',
+                    'pdfsTabBtn': 'PDFs',
+                    'pastpapersTabBtn': 'Past Papers',
+                    'notesTabBtn': 'Notes',
+                    'booksTabBtn': 'Books',
+                    'videoTitle': 'Video Title',
+                    'pdfTitle': 'PDF Title',
+                    'libraryTitle': 'My Library',
+                    'libraryEmptyTitle': 'No saved items',
+                    'libraryEmptySubtitle': 'Your saved videos and PDFs will appear here',
+                    'settingsTitle': 'Settings',
+                    'displaySettingsTitle': 'Display',
+                    'darkThemeText': 'Dark Theme',
+                    'languageText': 'English Language',
+                    'rtlText': 'LTR Layout',
+                    'dataSettingsTitle': 'Data',
+                    'backupBtn': 'Backup Data',
+                    'restoreBtn': 'Restore Data',
+                    'aboutTitle': 'About',
+                    'appName': 'EduHub Pakistan - Offline',
+                    'appVersion': 'Version 1.0',
+                    'adminLoginTitle': 'Admin Login',
+                    'passwordLabel': 'Password',
+                    'loginBtn': 'Login',
+                    'cancelBtn': 'Cancel',
+                    'uploadTitle': 'Add New Content',
+                    'classLabel': 'Class',
+                    'class9Option': 'Class 9',
+                    'class10Option': 'Class 10',
+                    'class11Option': 'Class 11',
+                    'class12Option': 'Class 12',
+                    'subjectLabel': 'Subject',
+                    'physicsOption': 'Physics',
+                    'chemistryOption': 'Chemistry',
+                    'biologyOption': 'Biology',
+                    'mathOption': 'Mathematics',
+                    'computerOption': 'Computer Science',
+                    'englishOption': 'English',
+                    'urduOption': 'Urdu',
+                    'islamiatOption': 'Islamiat',
+                    'pakistanStudiesOption': 'Pakistan Studies',
+                    'chapterLabel': 'Chapter',
+                    'contentTypeLabel': 'Content Type',
+                    'videoOption': 'Video',
+                    'pdfOption': 'PDF',
+                    'pastPaperOption': 'Past Paper',
+                    'notesOption': 'Notes',
+                    'bookOption': 'Book',
+                    'fileLabel': 'File',
+                    'uploadBtn': 'Upload',
+                    'cancelUploadBtn': 'Cancel',
+                    'homeNav': 'Home',
+                    'libraryNav': 'Library',
+                    'settingsNav': 'Settings'
+                }
+            };
+            
+            const langData = translations[lang];
+            for (const key in langData) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = langData[key];
+                }
+            }
+            
+            // Update placeholders
+            document.getElementById('searchInput').placeholder = langData['searchInput'];
+            document.getElementById('uploadChapter').placeholder = lang === 'ur' ? 'باب کا عنوان' : 'Chapter title';
+            document.getElementById('adminPassword').placeholder = lang === 'ur' ? 'پاس ورڈ درج کریں' : 'Enter password';
+        }
+    </script>
+</body>
+</html>
